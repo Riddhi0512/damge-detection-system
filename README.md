@@ -1,6 +1,93 @@
 # Industrial Damage Detection System (IDDS)
 
-AI-Powered Product Damage Detection — Full-Stack Application
+An AI-powered industrial quality inspection system that detects product damage using deep learning and presents results through a futuristic factory control panel interface.
+
+---
+
+## Overview
+
+The Industrial Damage Detection System (IDDS) automates product inspection by analyzing images and identifying defects such as scratches, fractures, and structural damage.
+
+It replaces manual inspection with an intelligent, scalable, and explainable AI system, improving accuracy, speed, and reliability.
+
+---
+
+## Key Features
+
+* AI-based damage detection
+* Confidence scoring and severity analysis
+* Plug-and-play ML model integration
+* Bounding box and heatmap visualization
+* Automated PDF report generation
+* FastAPI backend for real-time inference
+* React frontend with industrial UI
+* Simulation mode (works without model)
+
+---
+
+## System Interface
+
+### Landing Page
+
+Industrial boot-style interface with system initialization visuals
+
+### Control Panel
+
+* Image upload and preview
+* Scan execution system
+* Real-time system metrics
+
+### Analysis Output
+
+* Damage status (Safe / Defect Detected)
+* Confidence level
+* Severity classification
+* Structural integrity assessment
+
+### Report Generation
+
+* Downloadable inspection report
+* Includes prediction, metrics, and image
+
+---
+
+## AI Model Integration
+
+The system supports plug-and-play model integration.
+
+### Current Mode
+
+* Simulation mode (no model required)
+
+### Upgrade to Real Model
+
+1. Train model (Google Colab)
+2. Export weights:
+   damage_model.pth
+3. Place file:
+   backend/models/damage_model.pth
+4. Restart backend
+
+The system will automatically switch to real inference.
+
+---
+
+## Tech Stack
+
+### Frontend
+
+* React (Vite)
+* Tailwind CSS
+* Framer Motion
+
+### Backend
+
+* FastAPI
+* Python
+
+### AI/ML
+
+* PyTorch (MobileNet / CNN)
 
 ---
 
@@ -9,137 +96,98 @@ AI-Powered Product Damage Detection — Full-Stack Application
 ```
 damage-detection/
 ├── backend/
-│   ├── main.py                   # FastAPI app entry point
-│   ├── requirements.txt
+│   ├── main.py
 │   ├── routes/
-│   │   └── predict.py            # POST /api/predict endpoint
 │   ├── services/
-│   │   └── prediction_service.py # Orchestrates inference
 │   ├── models/
-│   │   └── damage_model.py       # Model placeholder (replace with trained model)
+│   │   ├── damage_model.py
+│   │   └── damage_model.pth (ignored)
 │   └── utils/
-│       └── helpers.py
+│
 ├── frontend/
-│   ├── package.json
-│   ├── public/index.html
-│   └── src/
-│       ├── App.js
-│       ├── index.js / index.css
-│       ├── pages/
-│       │   ├── LandingPage.js / .css
-│       │   └── Dashboard.js / .css
-│       ├── components/
-│       │   ├── Sidebar.js / .css
-│       │   ├── UploadPanel.js / .css
-│       │   ├── ScanOverlay.js / .css
-│       │   └── AnalysisResult.js / .css
-│       └── services/
-│           ├── api.js
-│           └── reportGenerator.js
-├── start.sh        (Linux/Mac)
-├── start.bat       (Windows)
+│   ├── src/
+│   │   ├── pages/
+│   │   ├── components/
+│   │   └── services/
+│
 └── README.md
 ```
 
 ---
 
-## Quick Start
+## How to Run
 
-### Prerequisites
-- Python 3.9+
-- Node.js 18+
-- npm
+### Backend
 
-### Option A: One-command start (Linux/Mac)
-```bash
-chmod +x start.sh
-./start.sh
 ```
-
-### Option B: One-command start (Windows)
-```bat
-start.bat
-```
-
-### Option C: Manual start
-
-**Backend**
-```bash
 cd backend
 pip install -r requirements.txt
-uvicorn main:app --reload --port 8000
+uvicorn main:app --reload
 ```
 
-**Frontend** (new terminal)
-```bash
+### Frontend
+
+```
 cd frontend
 npm install
-npm start
+npm run dev
 ```
 
-Open http://localhost:3000 in your browser.
+### Open Application
+
+```
+http://localhost:5173
+```
 
 ---
 
-## API Reference
+## API Endpoint
 
-### POST /api/predict
-Upload an image for damage analysis.
+POST /api/predict
 
-**Request:** `multipart/form-data` with field `file` (JPEG/PNG/WEBP/BMP, max 10MB)
+Input: Image file
 
-**Response:**
-```json
+Output:
+
+```
 {
-  "prediction": "Damaged",
-  "confidence": 0.89,
-  "severity": "High",
-  "bounding_box": [120, 80, 200, 150],
-  "defect_type": "Surface Crack",
-  "structural_integrity": "CRITICAL",
-  "risk_level": "CRITICAL",
-  "timestamp": "2024-01-01T12:00:00Z",
-  "scan_id": "SCN-A1B2C3D4",
-  "image_dimensions": {"width": 640, "height": 480}
+  "prediction": "Damaged / Safe",
+  "confidence": 0.86,
+  "severity": "Low / Medium / High",
+  "bounding_box": [x, y, w, h],
+  "damage_type": "scratch / fracture",
+  "heatmap": "base64"
 }
 ```
 
-### GET /health
-Returns system health status.
+---
+
+## Screenshots
+
+## Screenshots
+
+### Landing Page
+![Landing Page](assets/landing.png)
+
+### Analysis Output
+![Result](assets/analysis.png)
+![Result](assets/analysis1.png)
+
+### Dashboard
+![Dashboard](assets/dashboard.png)
+
+### Report
+![Report](assets/report.png)
 
 ---
 
-## Integrating Your Trained Model
+## Author
 
-Open `backend/models/damage_model.py` and replace:
-
-1. `load_model()` — load your TensorFlow or PyTorch weights
-2. `predict_image()` — run real inference on the image bytes
-
-Example (TensorFlow):
-```python
-import tensorflow as tf
-model = tf.saved_model.load("path/to/saved_model")
-```
-
-Example (PyTorch):
-```python
-import torch
-model = torch.load("path/to/model.pt")
-model.eval()
-```
+Riddhi Poddar
+B.Tech CSE (Data Science)
 
 ---
 
-## Features
+## Final Note
 
-- Industrial dark-theme UI (gunmetal gray, neon blue accents)
-- Animated system boot screen (landing page)
-- Drag-and-drop image upload
-- Real-time scanning animation with beam effect
-- Bounding box overlay on detected defects
-- Machine-readout style result cards
-- System status indicator (READY / SCANNING / COMPLETE)
-- Downloadable PDF inspection report
-- Sidebar with live system clock and metrics
-- Fully connected FastAPI backend
+This project demonstrates how AI can transform industrial quality control through automation, explainability, and real-time decision-making.
