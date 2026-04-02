@@ -162,7 +162,6 @@ Output:
 
 ---
 
-## Screenshots
 
 ## Screenshots
 
